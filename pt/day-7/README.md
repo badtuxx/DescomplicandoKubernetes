@@ -90,7 +90,7 @@ No Kubernetes, um serviço é uma abstração que define um conjunto lógico de 
 
 Agora, o que isso tem a ver com os `StatefulSets`?
 
-Os `StatefulSets` e os `Headless Services` geralmente trabalham juntos no gerenciamento de aplicações stateful. O `Headless Service` é responsável por permitir a comunicação de rede entre os Pods em um `StatefulSet`, enquanto o ` gerencia o deployment e o scaling desses Pods.
+Os `StatefulSets` e os `Headless Services` geralmente trabalham juntos no gerenciamento de aplicações stateful. O `Headless Service` é responsável por permitir a comunicação de rede entre os Pods em um `StatefulSet`, enquanto o `StatefulSet` gerencia o deployment e o scaling desses Pods.
 
 Aqui está como eles funcionam juntos:
 
@@ -425,7 +425,7 @@ kubectl expose deployment MEU_DEPLOYMENT --port=80 --type=NodePort
 
 &nbsp;
 
-Perceba que no comando acima estamos criando um `Service` do tipo `NodePort`, ou seja, o `Service` será acessível de fora do cluster usando <NodeIP>:<NodePort>.
+Perceba que no comando acima estamos criando um `Service` do tipo `NodePort`, ou seja, o `Service` será acessível de fora do cluster usando `<NodeIP>:<NodePort>`.
 
 Estamos ainda passando o parâmetro `--port=80` para que o `Service` seja exposto na porta 80.
 
@@ -550,7 +550,7 @@ spec:
 
 Nada novo aqui, somente o fato que estamos pedindo para o Kubernetes criar um `Service` do tipo `LoadBalancer`.
 
-ê deseja expor um serviço a ser acessado externamente por usuários ou sistemas que não estão dentro do seu cluster Kubernetes. Este tipo de serviço pode ser considerado quando:
+O `LoadBalancer` é utilizado quando se deseja expor um serviço a ser acessado externamente por usuários ou sistemas que não estão dentro do seu cluster Kubernetes. Este tipo de serviço pode ser considerado quando:
 
 - **Provedores de nuvem**: Seu cluster Kubernetes está hospedado em um provedor de nuvem que suporta balanceadores de carga, como AWS, GCP, Azure, etc. Nesse caso, quando um serviço do tipo LoadBalancer é criado, um balanceador de carga é automaticamente provisionado no provedor de nuvem.
 
