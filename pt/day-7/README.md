@@ -425,7 +425,7 @@ kubectl expose deployment MEU_DEPLOYMENT --port=80 --type=NodePort
 
 &nbsp;
 
-Perceba que no comando acima estamos criando um `Service` do tipo `NodePort`, ou seja, o `Service` será acessível de fora do cluster usando <NodeIP>:<NodePort>.
+Perceba que no comando acima estamos criando um `Service` do tipo `NodePort`, ou seja, o `Service` será acessível de fora do cluster usando `<NodeIP>:<NodePort>`.
 
 Estamos ainda passando o parâmetro `--port=80` para que o `Service` seja exposto na porta 80.
 
