@@ -85,11 +85,35 @@ Após a execução deste comando, o Metrics Server será instalado e ativado em 
 
 #### No KinD (Kubernetes in Docker):
 
-Para o KinD, você pode usar o mesmo comando que usou para o EKS:
+O KinD tem uma particularidade com os certificados TLS do kubelet. No KinD, o certificado do kubelet não inclui os IPs nos campos Subject Alternative Names (SANs), o que faz o Metrics Server falhar na verificação TLS.
+
+Para resolver isso, você precisa baixar o manifesto e adicionar as flags `--kubelet-insecure-tls` e `--kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname`:
 
 ```bash
-kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+# Baixar o manifesto
+curl -L https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml -o metrics-server.yaml
+
+# Editar o arquivo para adicionar as flags necessárias
+# Adicione as seguintes flags na seção args do container metrics-server:
+# - --kubelet-insecure-tls
+# - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname
+
+# Aplicar o manifesto modificado
+kubectl apply -f metrics-server.yaml
 ```
+
+**Alternativa mais rápida usando sed:**
+
+```bash
+# Baixar e aplicar com as flags necessárias em um comando
+curl -L https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml | \
+sed 's/- --cert-dir=\/tmp/- --cert-dir=\/tmp\n        - --kubelet-insecure-tls\n        - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname/' | \
+kubectl apply -f -
+```
+
+**Explicação das flags:**
+- `--kubelet-insecure-tls`: Desabilita a verificação TLS para comunicação com o kubelet
+- `--kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname`: Define a ordem de preferência para endereços do kubelet
 
 #### Verificando a Instalação do Metrics Server
 
