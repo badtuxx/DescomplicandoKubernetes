@@ -55,7 +55,7 @@ Quando criamos um Deployment é possível definir o número de réplicas que que
 
 Um Deployment é declarativo, ou seja, nós definimos o estado desejado e o Deployment irá fazer o que for necessário para que o estado atual seja igual ao estado desejado.
 
-Quando criamos um Deployment, nós automaticamente estamos criando um ReplicaSet. O ReplicaSet é um objeto que é responsável por gerenciar os Pods para o Deployment, já o Deployment é responsável por gerenciar os ReplicaSets.Como eu disse, um ReplicaSet é um objeto que é criado automaticamente pelo Deployment, mas nós podemos criar um ReplicaSet manualmente caso necessário. Nós vamos falar mais sobre isso no próximo dia, hoje o foco é o Deployment.
+Quando criamos um Deployment, nós automaticamente estamos criando um ReplicaSet. O ReplicaSet é um objeto que é responsável por gerenciar os Pods para o Deployment, já o Deployment é responsável por gerenciar os ReplicaSets. Como eu disse, um ReplicaSet é um objeto que é criado automaticamente pelo Deployment, mas nós podemos criar um ReplicaSet manualmente caso necessário. Nós vamos falar mais sobre isso no próximo dia, hoje o foco é o Deployment.
 
 &nbsp;
 
@@ -71,7 +71,7 @@ metadata:
     app: nginx-deployment
   name: nginx-deployment
 spec:
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
       app: nginx-deployment
@@ -204,7 +204,7 @@ nginx-deployment-78cd4b8fd-r4zk8   1/1     Running   0          5s
 Para verificar os Pods que o Deployment está gerenciando nós precisamos executar o seguinte comando:
 
 ```bash
-kubectl get pods -l app=nginx
+kubectl get pods -l app=nginx-deployment
 ```
 
 O resultado será o seguinte:
@@ -216,7 +216,7 @@ nginx-deployment-78cd4b8fd-kn4v8   1/1     Running   0          44s
 nginx-deployment-78cd4b8fd-xqn5g   1/1     Running   0          44s
 ```
 
-Isso acontece porque o seletor do Deployment é **app: nginx** e as labels dos Pods que o Deployment está gerenciando são **app: nginx**, lembra que definimos isso no template do Deployment?
+Isso acontece porque o seletor do Deployment é **app: nginx-deployment** e as labels dos Pods que o Deployment está gerenciando são **app: nginx-deployment**, lembra que definimos isso no template do Deployment?
 
 &nbsp;
 
@@ -225,7 +225,7 @@ Isso acontece porque o seletor do Deployment é **app: nginx** e as labels dos P
 Caso eu queria listar os ReplicaSets que o Deployment está gerenciando eu posso executar o seguinte comando:
 
 ```bash
-kubectl get replicasets -l app=nginx
+kubectl get replicasets -l app=nginx-deployment
 ```
 
 O resultado será o seguinte:
@@ -636,17 +636,17 @@ kubectl get pods -l app=nginx-deployment
 O resultado será o seguinte:
 
 ```bash
-NAME                                READY   STATUS    RESTARTS   AGE
-nginx-deployment-7d9bcc6bc9-24c2j   0/1     Pending   0          0s
-nginx-deployment-7d9bcc6bc9-5r69s   0/1     Pending   0          0s
-nginx-deployment-7d9bcc6bc9-78mc9   0/1     Pending   0          0s
-nginx-deployment-7d9bcc6bc9-7pb2v   0/1     Pending   0          0s
-nginx-deployment-7d9bcc6bc9-gvtvl   0/1     Pending   0          0s
-nginx-deployment-7d9bcc6bc9-kb9st   0/1     Pending   0          0s
-nginx-deployment-7d9bcc6bc9-m69bm   0/1     Pending   0          0s
-nginx-deployment-7d9bcc6bc9-qvppt   0/1     Pending   0          0s
-nginx-deployment-7d9bcc6bc9-sqn6q   0/1     Pending   0          0s
-nginx-deployment-7d9bcc6bc9-zthn4   0/1     Pending   0          0s
+NAME                                READY   STATUS              RESTARTS   AGE
+nginx-deployment-7d9bcc6bc9-24c2j   0/1     ContainerCreating   0          0s
+nginx-deployment-7d9bcc6bc9-5r69s   0/1     ContainerCreating   0          0s
+nginx-deployment-7d9bcc6bc9-78mc9   0/1     ContainerCreating   0          0s
+nginx-deployment-7d9bcc6bc9-7pb2v   0/1     ContainerCreating   0          0s
+nginx-deployment-7d9bcc6bc9-gvtvl   0/1     ContainerCreating   0          0s
+nginx-deployment-7d9bcc6bc9-kb9st   0/1     ContainerCreating   0          0s
+nginx-deployment-7d9bcc6bc9-m69bm   0/1     ContainerCreating   0          0s
+nginx-deployment-7d9bcc6bc9-qvppt   0/1     ContainerCreating   0          0s
+nginx-deployment-7d9bcc6bc9-sqn6q   0/1     ContainerCreating   0          0s
+nginx-deployment-7d9bcc6bc9-zthn4   0/1     ContainerCreating   0          0s
 ```
 
 Podemos ver que os Pods estão sendo criados novamente, porém com a nova versão da imagem do Nginx.
